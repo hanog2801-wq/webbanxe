@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="i.jpg">
+<title>Cửa hàng xe</title>
+</head>
+<body>
+<header class="header">
+<div class="header-content">
+<h2>🏍️ Cửa hàng xe</h2>
+<input id="searchInput" class="search-input" placeholder="Tìm kiếm...">
+<div class="tatca">
+<select id="categoryFilter">
+    <option value="all">Tất cả</option>
+    <option value="xe_may">Xe máy</option>
+    <option value="xe_pkl">PKL</option>
+    <option value="xe_hoi">Siêu Xe</option>
+</select>
+</div>
+<button class="btn btn-primary" onclick="openAddModal()">Add New</button>
+<button class="cart-btn" onclick="toggleCart()">🛒</button></div>
+</header>
+<main>
+<div class="products-grid" id="productsGrid"></div>
+</main>
+<div class="modal" id="cartModal">
+<div class="modal-content">
+<h3>Giỏ hàng</h3>
+<div id="cartItems"></div>
+<div id="total"></div>
+<input id="name" placeholder="Tên"><br><br>
+<input id="phone" placeholder="SĐT"><br><br>
+<input id="address" placeholder="Địa chỉ"><br><br>
+<button onclick="checkout()">Thanh toán</button>
+</div>
+</div>
+<div class="modal" id="addModal">
+<div class="modal-content">
+<h3>Tạo sản phẩm</h3>
+<input id="newName" placeholder="Tên"><br><br>
+<input id="newPrice" placeholder="Giá"><br><br>
+<input id="newCategory" placeholder="Category"><br><br>
+<input id="newImg" placeholder="Link ảnh"><br><br>
+<button onclick="closeAddModal()">Hủy</button>
+<button onclick="addProduct()">Save</button>
+</div>
+</div>
+<script src="xemay.js"></script>
+</body>
+<div class="modal" id="productModal">
+<div class="modal-content">
+    <img id="detailImg" style="width:100%;border-radius:10px">
+    <h3 id="detailName"></h3>
+    <p id="detailPrice"></p>
+    <p id="detailCategory"></p>
+    <br>
+    <button onclick="closeProductModal()">Đóng</button>
+</div>
+</div>
+</html>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:sans-serif;
+    background:#f5f5f5;
+}
+.header{
+    background: linear-gradient(45deg, #b71c1c, #d32f2f, #ff5722);
+    color: white;
+    color:#fff;
+    position:fixed;
+    width:100%;
+    top:0;
+    padding: 25px 0;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 20px;
+}
+.search-input {
+    padding: 11px 15px;
+    border-radius: 15px;
+    border: none;
+    flex: 1;
+    width: 200px;
+    outline: none;
+}
+main {
+    margin-top: 110px;
+    padding: 25px;
+}
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.product-card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.product-card:hover{
+    transform: translateY(-5px);
+}
+.product-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+.product-info{padding:15px}
+.product-price{
+    color:red;
+    font-weight:bold;
+    margin-top:5px;
+}
+.btn{
+    padding:8px 12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+.btn-primary {
+    background: #d32f2f;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition:0.2s;
+}
+.btn-primary:hover{
+    background:snow;
+    color: black;
+}
+#categoryFilter {
+    border-radius: 15px;
+    font-size: 14px;
+    height: 38px;
+    padding: 0 10px;
+    border: none;
+    outline: none;
+}
+.cart-btn {
+    font-size: 16px;
+    padding: 8px ;
+    border-radius: 40%;
+    border: none;
+    cursor: pointer;
+    background: #fff;
+    transition: 0.2s;
+}
+.cart-btn:hover {
+    background: #ffe0b2;
+    transform: scale(1.1);
+}
+.modal{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,0.5);
+}
+.modal-content{
+    background:#fff;
+    padding:20px;
+    margin:8% auto;
+    width:350px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+}
+input:focus{
+    border:1px solid #ff5722;
+}
+</style>
